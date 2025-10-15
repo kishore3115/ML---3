@@ -1,0 +1,29 @@
+Introduction:
+In this project, we build a machine learning model to classify images of cats and dogs. Instead of training a deep learning model from scratch (which needs a lot of data and time), we use a pre-trained VGG16 model to extract features from the images. Then, we train a Support Vector Machine (SVM) on these features to do the classification. This method is both efficient and accurate, especially when working with a smaller dataset.
+1. Dataset and Image Preprocessing:
+The dataset is organized into folders:
+train/cat/ – contains cat images
+train/dog/ – contains dog images
+We read each image using PIL (Image.open) because it handles damaged or missing files better than OpenCV. All images are resized to 128×128 pixels so they have a consistent size, which is needed for input to neural networks.
+2. Feature Extraction with VGG16:
+We use VGG16, a popular deep learning model trained on ImageNet, to extract features from the images. We load it without its final classification layers (include_top=False), so we get a feature map instead of predictions. These feature maps are flattened into 1D feature vectors.
+Why VGG16?
+It provides rich and meaningful features (edges, textures, shapes) that are more useful than raw image pixels. It also saves time and computational resources.
+3. Standardizing the Features:
+The extracted features may have different scales. To fix this, we use StandardScaler to apply Z-score normalization. This transforms the data so that each feature has a mean of 0 and a standard deviation of 1.
+Why standardize?
+SVM performs better when features are on the same scale. This helps improve model accuracy and reliability.
+4. Training the SVM Model:
+We split the data into:
+80% for training
+20% for testing
+We train an SVM model with a linear kernel on the standardized features.
+Why SVM?
+SVMs work well with small datasets and are great when we already have good features (from VGG16). The linear kernel is fast and works well if the classes are linearly separable.
+5. Testing and Evaluation:
+We predict the labels for the test set and evaluate the model using:
+Accuracy – percentage of correct predictions
+Classification Report – includes precision, recall, and F1-score
+Confusion Matrix – shows where the model made correct and incorrect predictions
+Why use a confusion matrix?
+It helps us see exactly which types of images (cats or dogs) the model is misclassifying, so we can better understand the model’s strengths and weaknesses.
